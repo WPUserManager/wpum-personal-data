@@ -169,7 +169,9 @@ if ( ! class_exists( 'WPUM_Personal_Data' ) ) :
 		 * @return void
 		 */
 		private function init_hooks() {
-			add_action( 'plugins_loaded', array( $this, 'load_textdomain' ), 0 );
+			// This runs inside WPUM's plugins_loaded callback, too late for a plugins_loaded hook to fire.
+			// WordPress 6.7+ also expects text domains to load on init or later.
+			add_action( 'init', array( $this, 'load_textdomain' ), 0 );
 		}
 
 		/**
