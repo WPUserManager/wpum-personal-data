@@ -169,8 +169,9 @@ if ( ! class_exists( 'WPUM_Personal_Data' ) ) :
 		 * @return void
 		 */
 		private function init_hooks() {
-			// This runs inside WPUM's plugins_loaded callback, too late for a plugins_loaded hook to fire.
-			// WordPress 6.7+ also expects text domains to load on init or later.
+			// WPUM starts the addon inside its plugins_loaded callback at priority 0, and WordPress doesn't
+			// run a callback added to the priority that's already running, so this can't be plugins_loaded
+			// at priority 0. WordPress 6.7+ expects text domains on init anyway.
 			add_action( 'init', array( $this, 'load_textdomain' ), 0 );
 		}
 
